@@ -19,9 +19,10 @@ Then visit `http://localhost:4173`.
 
 ## Publish
 
-The workflow in `.github/workflows/pages.yml` compiles the TypeScript source and
-publishes `site/` with GitHub Pages. In repository Settings → Pages, select
-**GitHub Actions** as the source.
+The workflow in `.github/workflows/pages.yml` runs `npm ci` and compiles the
+TypeScript source on pull requests and pushes to `main`. A successful push to
+`main` also packages `site/` and deploys it to GitHub Pages. In repository
+Settings → Pages, select **GitHub Actions** as the source.
 
 ## Included
 
