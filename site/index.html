@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Learn system design by watching real request flows, exploring trade-offs, and building from fundamentals to production AI systems.">
+  <meta property="og:title" content="Designai Systems Studio — make the invisible visible">
+  <meta property="og:description" content="An interactive path from system design fundamentals to production AI architecture.">
+  <title>Designai Systems Studio — Make the invisible visible</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to learning content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <a class="brand" href="#top" aria-label="Designai Systems Studio home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.8 28 9.4v13.2L16 29.2 4 22.6V9.4L16 2.8Z"/><path d="M10 19.5V12l6-3.2 6 3.2v7.5l-6 3.2-6-3.2Z"/><path d="M10 12l6 3.4 6-3.4M16 15.4v7.3"/></svg></span>
+        <span><strong>designai</strong><small>systems studio</small></span>
+        <span class="brand-version">V1</span>
+      </a>
+
+      <div class="sidebar-label">YOUR WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="#overview" class="side-link active"><span class="nav-glyph">◈</span>Overview</a>
+        <a href="#path" class="side-link"><span class="nav-glyph">⌁</span>Learning path<span class="nav-count">10</span></a>
+        <a href="#lab" class="side-link"><span class="nav-glyph">⌘</span>Architecture lab<span class="nav-live"></span></a>
+        <a href="#challenge" class="side-link"><span class="nav-glyph">↗</span>Design challenge</a>
+        <a href="#library" class="side-link"><span class="nav-glyph">▤</span>Field notes</a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">LEARNING TRACKS</div>
+      <div class="track-list">
+        <a href="#path" data-track-link="foundation"><span class="track-dot mint"></span>System foundations</a>
+        <a href="#path" data-track-link="builder"><span class="track-dot violet"></span>Production AI</a>
+        <a href="#path" data-track-link="architect"><span class="track-dot amber"></span>Architect track</a>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>YOUR PROGRESS</span><strong id="progress-percent">0%</strong></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <p><span id="progress-count">0 of 10</span> checkpoints complete</p>
+      </div>
+      <div class="sidebar-foot"><span class="status-dot"></span>V1 · built for curious minds</div>
+    </aside>
+
+    <main id="main">
+      <header class="topbar" id="top">
+        <button class="mobile-menu" id="mobile-menu" aria-expanded="false" aria-controls="sidebar" aria-label="Open course navigation">☰</button>
+        <div class="breadcrumbs"><span>Learning space</span><b>/</b><strong>Overview</strong></div>
+        <div class="topbar-right"><span class="offline-badge"><i></i> Runs without an account</span><a class="github-link" href="https://github.com/bhubesh757/designai-systems-studio" target="_blank" rel="noreferrer">Project source <span aria-hidden="true">↗</span></a></div>
+      </header>
+
+      <div class="page-content">
+        <section class="hero" id="overview" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span>DESIGNAI · SYSTEMS STUDIO</div>
+            <h1 id="hero-title">Make the<br><em>invisible</em> visible.</h1>
+            <p class="hero-summary">A system is more than boxes and arrows. Follow the data, feel the trade-offs, and learn to build from the first request to production AI.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#path">Start your path <span>↘</span></a><a class="text-link" href="#lab">Jump into the lab <span>→</span></a></div>
+            <div class="hero-meta"><div class="avatar-stack" aria-hidden="true"><span>01</span><span>02</span><span>AI</span></div><span>Foundations to production</span><span class="meta-separator">·</span><span>Learn by seeing</span></div>
+          </div>
+
+          <article class="diagram-card" aria-labelledby="diagram-title">
+            <div class="diagram-topline"><div><span class="live-kicker"><i></i>LIVE SYSTEM MAP</span><h2 id="diagram-title">A request becomes an answer</h2></div><label class="diagram-select-label" for="pattern-select">SYSTEM <select id="pattern-select" aria-label="Choose a system architecture"><option value="classic">Classic web</option><option value="rag">RAG assistant</option><option value="agent">Tool-using agent</option></select></label></div>
+            <div class="diagram-stage">
+              <div class="diagram-orbit orbit-one"></div><div class="diagram-orbit orbit-two"></div>
+              <svg id="architecture-diagram" viewBox="0 0 760 380" role="img" aria-labelledby="diagram-svg-title diagram-svg-desc">
+                <title id="diagram-svg-title">Classic web request path</title>
+                <desc id="diagram-svg-desc">A request moves from a user through an edge gateway, an API, a cache and a database, while observability watches the flow.</desc>
+                <g class="graph-lines"><path d="M110 188H225M292 188H405M472 188H585M260 221V285H500V221"/><path d="M438 155V91H600V155" class="secondary-line"/></g>
+                <g class="graph-node user-node" transform="translate(75 155)"><rect width="72" height="66" rx="18"/><circle cx="36" cy="23" r="7"/><path d="M23 49c2-12 24-12 26 0"/><text x="36" y="89">YOU</text></g>
+                <g class="graph-node gateway-node" transform="translate(225 155)"><rect width="72" height="66" rx="18"/><path d="M20 23h32M20 33h32M20 43h22"/><text x="36" y="89">EDGE</text></g>
+                <g class="graph-node api-node" transform="translate(405 155)"><rect width="72" height="66" rx="18"/><path d="M20 24h32M20 33h24M20 42h29"/><text x="36" y="89">API</text></g>
+                <g class="graph-node store-node" transform="translate(585 155)"><rect width="72" height="66" rx="18"/><ellipse cx="36" cy="22" rx="17" ry="7"/><path d="M19 22v21c0 9 34 9 34 0V22M19 32c0 9 34 9 34 0"/><text x="36" y="89">DATA</text></g>
+                <g class="graph-node cache-node" transform="translate(332 285)"><rect width="80" height="54" rx="16"/><path d="M24 20h32M24 28h32M24 36h20"/><text x="40" y="76">CACHE</text></g>
+                <g class="packet packet-one"><circle r="5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M110 188H225"/></circle></g>
+                <g class="packet packet-two"><circle r="5"><animateMotion dur="2.2s" begin=".45s" repeatCount="indefinite" path="M292 188H405"/></circle></g>
+                <g class="packet packet-three"><circle r="5"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M472 188H585"/></circle></g>
+                <g class="graph-label"><text x="165" y="174">TLS · auth</text><text x="345" y="174">route</text><text x="527" y="174">read / write</text></g>
+              </svg>
+              <div class="diagram-depth"></div>
+            </div>
+            <div class="trace-bar"><div class="trace-state"><span class="trace-pulse"></span><span id="trace-status" aria-live="polite">Ready when you are</span></div><div class="trace-actions"><button class="trace-step" id="trace-back" aria-label="Previous trace step" title="Previous step">←</button><button class="trace-play" id="trace-play"><span id="trace-play-icon">▶</span> <span id="trace-play-label">Trace request</span></button><button class="trace-step" id="trace-next" aria-label="Next trace step" title="Next step">→</button></div></div>
+            <div class="trace-detail" id="trace-detail"><span class="trace-index" id="trace-index">00</span><p><strong>Everything starts at the edge.</strong><span>A browser request arrives with a goal, identity, and a budget for time.</span></p><span class="trace-timing" id="trace-timing">READY</span></div>
+          </article>
+        </section>
+
+        <section class="stat-row" aria-label="Course overview">
+          <div class="stat-card"><span class="stat-icon mint-icon">↗</span><div><strong>12</strong><span>learning checkpoints</span></div><small>01 → 12</small></div>
+          <div class="stat-card"><span class="stat-icon violet-icon">◉</span><div><strong>3</strong><span>architecture patterns</span></div><small>WEB · RAG · AGENT</small></div>
+          <div class="stat-card"><span class="stat-icon amber-icon">◇</span><div><strong>0</strong><span>setup steps to begin</span></div><small>JUST OPEN & EXPLORE</small></div>
+        </section>
+
+        <section class="section-block path-section" id="path" aria-labelledby="path-title">
+          <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THE LEARNING PATH</div><h2 id="path-title">From first principles<br>to systems in the wild.</h2></div><p>Each checkpoint gives you one clear idea, then lets you see what changes when the system grows.</p></div>
+          <div class="path-ribbon" aria-label="Three learning levels"><div class="ribbon-level active"><span>01 — 04</span><strong>Foundations</strong><small>Understand the shape</small></div><div class="ribbon-level"><span>05 — 08</span><strong>Builder</strong><small>Connect the moving parts</small></div><div class="ribbon-level"><span>09 — 12</span><strong>Architect</strong><small>Design for the real world</small></div><div class="ribbon-line" aria-hidden="true"><i></i></div></div>
+          <div class="curriculum-toolbar"><div class="filter-tabs" role="group" aria-label="Filter lessons by level"><button class="filter-tab selected" data-filter="all">All lessons <span>12</span></button><button class="filter-tab" data-filter="foundation">Foundation</button><button class="filter-tab" data-filter="builder">Builder</button><button class="filter-tab" data-filter="architect">Architect</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="lesson-search" type="search" placeholder="Find a concept…" autocomplete="off" aria-label="Search lessons"><kbd>⌘ K</kbd></label></div>
+          <div class="curriculum-grid" id="curriculum-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="lab-section section-block" id="lab" aria-labelledby="lab-title">
+          <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ARCHITECTURE LAB</div><h2 id="lab-title">Change one thing.<br>Watch the system react.</h2><p>Real architecture is a series of trade-offs. Explore a tiny planning model and see where pressure appears first.</p></div><div class="lab-chip"><span>SIMULATED</span><b>not production data</b></div></div>
+          <div class="lab-shell">
+            <div class="lab-controls">
+              <div class="control-title"><span>01</span><strong>Set the scenario</strong></div>
+              <label class="control-label" for="lab-pattern">Architecture pattern</label><select id="lab-pattern" class="control-select"><option value="classic">Classic service</option><option value="rag">Retrieval assistant</option><option value="agent">Tool-using agent</option></select>
+              <div class="control-range-head"><label class="control-label" for="traffic-range">Traffic intensity</label><strong id="traffic-value">1.0×</strong></div><input id="traffic-range" type="range" min="1" max="10" value="1" step="1" aria-describedby="traffic-help"><div class="range-captions"><span id="traffic-help">A quiet afternoon</span><span>10× peak load</span></div>
+              <label class="control-label" for="failure-select">What if something fails?</label><select id="failure-select" class="control-select"><option value="none">Everything is healthy</option><option value="cache">Cache is unavailable</option><option value="model">Model provider is down</option><option value="queue">Queue is backing up</option></select>
+              <button class="button button-dark" id="apply-scenario">Apply scenario <span>↗</span></button>
+            </div>
+            <div class="lab-output"><div class="lab-output-head"><span><i></i>THE SYSTEM RESPONDS</span><span id="scenario-label">CLASSIC · STEADY STATE</span></div><div class="lab-visual" id="lab-visual" aria-live="polite"><div class="lab-pipe pipe-a"></div><div class="lab-pipe pipe-b"></div><div class="lab-pipe pipe-c"></div><div class="lab-node node-client"><span>01</span><b>Client</b><small>request</small></div><div class="lab-node node-gateway"><span>02</span><b>Gateway</b><small>route + limit</small></div><div class="lab-node node-app"><span>03</span><b>Service</b><small>stateless API</small></div><div class="lab-node node-data"><span>04</span><b>Database</b><small>system of record</small></div><div class="lab-node node-watch"><span>05</span><b>Signals</b><small>logs + traces</small></div></div><div class="lab-insight"><span class="insight-icon">↗</span><div><strong id="insight-title">Start with the bottleneck you can measure.</strong><p id="insight-copy">At low traffic, a simple stateless service and one reliable database are easier to understand than a collection of premature microservices.</p></div></div><div class="lab-metrics"><div><span>HOT PATH</span><strong id="metric-hot">API → database</strong></div><div><span>PRESSURE</span><strong id="metric-pressure">Low · watch p95 latency</strong></div><div><span>DESIGN MOVE</span><strong id="metric-move">Add a cache after measuring</strong></div></div></div>
+          </div>
+          <p class="lab-footnote"><span>ⓘ</span> This is a teaching model. It changes the diagram and explanation, not a real load test or cost forecast.</p>
+        </section>
+
+        <section class="section-block challenge-section" id="challenge" aria-labelledby="challenge-title">
+          <div class="challenge-copy"><div class="eyebrow"><span class="eyebrow-line"></span>YOUR FIRST DESIGN BRIEF</div><h2 id="challenge-title">Design a support<br>copilot that earns trust.</h2><p>A useful first system is more than a good answer. It must find the right policy, respect who can see it, and show when it is unsure.</p><a class="button button-primary" href="#path" data-open-lesson="6">Open the brief <span>↗</span></a><div class="challenge-tags"><span>RAG</span><span>ACCESS CONTROL</span><span>EVALUATION</span><span>HUMAN REVIEW</span></div></div>
+          <div class="challenge-art" aria-label="Illustrated support copilot architecture"><div class="art-stars" aria-hidden="true"></div><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i><span>support-copilot / architecture</span></div><div class="art-code"><span class="code-muted">// start with the user's goal</span><span><b>request</b> → <em>policy-aware retrieval</em></span><span><b>context</b> → <em>grounded response</em></span><span><b>quality</b> → <em>evals + feedback</em></span><span class="code-cursor">▍</span></div></div><div class="art-node art-node-a"><span>01</span><b>Question</b></div><div class="art-node art-node-b"><span>02</span><b>Knowledge</b></div><div class="art-node art-node-c"><span>03</span><b>Answer</b></div><div class="art-link art-link-a"></div><div class="art-link art-link-b"></div><div class="art-note">confidence ≠ correctness</div></div>
+        </section>
+
+        <section class="section-block library-section" id="library" aria-labelledby="library-title">
+          <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>FIELD NOTES</div><h2 id="library-title">Go deeper, with<br>the original sources.</h2></div><p>Curated references for the principles in this path. Start with a short talk, then follow the papers and living engineering guides.</p></div>
+          <div class="source-grid" id="source-grid"></div>
+          <div class="source-note"><span>↗</span><p>V1 is a curated starting point based on Designai’s system-design roadmap, primary engineering documents, research papers, and selected talks. No single page can cover every source or every system.</p></div>
+        </section>
+
+        <section class="closing-banner"><div class="closing-symbol">◈</div><div><span>THE BEST DESIGN IS A BETTER QUESTION</span><h2>What would you change<br>if the system grew 10×?</h2></div><a class="button button-light" href="#lab">Find out in the lab <span>↗</span></a><div class="closing-orbit" aria-hidden="true"></div></section>
+        <footer class="site-footer"><a class="footer-brand" href="#top">designai<span> / systems studio</span></a><span>Built for learning. Designed to keep the system explainable.</span><a href="https://github.com/bhubesh757/designai-systems-studio/archive/refs/heads/main.zip">Download source ZIP ↗</a></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="lesson-dialog" id="lesson-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Close lesson">×</button></form>
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

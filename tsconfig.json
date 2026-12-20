@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "none",
+    "lib": ["ES2022", "DOM"],
+    "rootDir": "site/src",
+    "outDir": "site",
+    "strict": false,
+    "noImplicitAny": false,
+    "noEmitOnError": true,
+    "sourceMap": false,
+    "skipLibCheck": true
+  },
+  "exclude": [],
+  "include": ["site/src/**/*.ts"]
+}
