@@ -1,4 +1,3 @@
-/opt/homebrew/Library/Homebrew/cmd/shellenv.sh: line 18: /bin/ps: Operation not permitted
 # Designai Systems Studio
 
 An interactive, beginner-to-pro learning environment for classic system design
